@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Reviewed against Pair 4.4.4. The six skill names remain available, with clearer triggers for framework, module, API, frontend, migration, and CRUD work.
+- Added on-demand PairMotion guidance for asset versions, accessible controls, page and chart sequencing, and partial rendering alongside PairUI.
+- Updated guidance for dependency updates, HTTP contracts, schema metadata, sessions, and Web Push.
+
 ## 0.3.0
 
 - First public GitHub and Codex marketplace distribution, under MIT by Viames Marino.

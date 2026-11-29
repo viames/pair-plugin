@@ -1,6 +1,6 @@
 ---
 name: module-workflow
-description: Implement or refactor a Pair PHP application module. Use for module features and bugs, preserving the installed Pair version and the module's explicit or legacy controller flow.
+description: Implement or refactor Pair PHP web modules, including routing, controllers, typed page state, and legacy MVC fixes. Use for changes to the module's server-side flow.
 ---
 
 # Pair module workflow
@@ -13,6 +13,7 @@ Read repository instructions and the affected controller, its state/model/servic
 - Controllers coordinate input, access checks, calls to domain code, and responses. Put business rules and queries in the project's existing model/service layer; the explicit web controller does not implicitly load `model.php` or a view.
 - Prepare a typed page-state object before rendering. Keep `ActiveRecord` in the persistence layer; expose selected fields through an explicit read contract when data leaves that layer. Do not turn partially loaded records into a public payload with guessed defaults.
 - Layouts render prepared state and escape output. Keep SQL, business calculations, and JavaScript behavior in their owning files. Follow the application's module loading and class placement conventions.
+- On current Pair 4, a missing action on an explicit controller returns 404. A legacy controller with `renderView()` can still have view-only routes. Inspect routing and the app's 404 template before treating a missing action as a controller or response bug.
 
 Read [response and state examples](references/responses.md) when adding a controller, page state, or read model. For a new module, inspect the installed `vendor/bin/pair make:module` generator before hand-writing scaffolding; review its output and avoid overwriting existing files.
 

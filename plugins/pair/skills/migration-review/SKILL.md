@@ -1,6 +1,6 @@
 ---
 name: migration-review
-description: Create or review Pair application database schema changes and data migrations. Use for tables, columns, indexes, constraints, or backfills; major framework upgrades use the Pair entry skill.
+description: Create or review Pair application schema migrations and backfills. Use for tables, columns, indexes, constraints, historical data, and migration sequencing.
 ---
 
 # Pair database migrations
@@ -14,6 +14,7 @@ Read the application's migration conventions, runner, database version, and the 
 - Preserve compatibility between old and new application instances when deployment overlaps. Separate schema expansion, data backfill, consumer changes, and destructive cleanup when sequencing matters.
 - For significant backfills, define bounded batches, restart behavior, expected counts, and a preview query. Do not rewrite historical accounting or audit records from current catalog values.
 - MySQL DDL may commit implicitly; wrapping it in a transaction is not a reliable rollback plan. Specify whether recovery is reversible SQL, a compensating migration, or restoration from a verified backup.
+- Check Pair's metadata cache when the migration changes tables or foreign keys. If the runner applies DDL outside Pair's database connection, verify how the application refreshes affected metadata after rollout.
 
 ## Affected contracts and delivery
 

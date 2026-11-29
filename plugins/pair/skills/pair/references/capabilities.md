@@ -21,16 +21,17 @@ Paths below are relative to the resolved Pair package or framework root. Wiki na
 | Records, queries, relations, collections, transactions | `src/Orm/`, `src/Models/`, `src/Traits/` | [Data and runtime](runtime.md); ActiveRecord, Query, Collection |
 | Schema and data upgrades | `migrations/`, application migration runner | `pair:migration-review`; Migration |
 | Forms, controls, widgets, menus, templates, themes | `src/Html/`, `src/Html/UiTheme.php`, `assets/pair.css` | `pair:frontend-forms`; Form, TemplateRenderer, UiTheme |
-| PairUI, validation, maps, device, router and skeleton helpers | `assets/`, related `src/Helpers/` and `src/Html/` classes | `pair:frontend-forms`; PairUI.js, PairValidation.js; preserve the application's navigation owner |
+| PairUI, validation, maps, device, router and skeleton helpers | `assets/`, related `src/Helpers/` and `src/Html/` classes | `pair:frontend-forms`; PairUI.js, PairValidation.js. Preserve the application's navigation owner. |
+| PairMotion and optional Chart.js effects | `assets/PairMotion.js`, `assets/pair-motion.css`, optional `assets/PairMotionBoot.js` | `pair:frontend-forms`; [PairMotion](../../frontend-forms/references/pair-motion.md) |
 | Sessions, users, ACL, OAuth, passkeys, mobile auth | `src/Models/`, `src/Services/`, `src/Api/ApiController.php`, `src/Api/PasskeyController.php` | [Authentication and mobile](auth-mobile.md); User, Acl, ApiToken, SocialAuth, PasskeyAuth |
 | iOS and Android companion libraries | Repository-only `mobile/`, `docs/` | [Authentication and mobile](auth-mobile.md); Mobile-auth-app-setup, Mobile-iOS-stack, Mobile-Android-stack |
 | PWA, service workers, subscriptions, Web Push | `src/Push/`, `src/Helpers/Pwa*.php`, `assets/PairPWA.js`, `assets/PairSW.js`, `assets/PairPush.js` | [PWA and push](pwa-push.md); PWA, PushDispatcher, VapidConfig |
-| File and Redis caches | `src/Cache/` | [Data and runtime](runtime.md); Cache, HttpCache |
+| File, Redis and schema metadata caches | `src/Cache/`, `src/Orm/Database.php` | [Data and runtime](runtime.md); Cache, SchemaCache |
 | Environment, logging, observability, scheduling | `src/Core/`, `src/Helpers/Schedule.php`, `src/Helpers/Log*.php`, `src/Exceptions/` | [Data and runtime](runtime.md); Env, Logger, Observability, Schedule |
 | Runtime extensions, adapters, ZIP packages | `src/Core/RuntimeExtensionInterface.php`, `src/Core/AdapterRegistry.php`, `src/Packages/` | [Data and runtime](runtime.md); RuntimeExtensionInterface, InstallablePackage |
 | Localization, dates, charts, reports and shared helpers | `translations/`, `src/Helpers/`, `src/Html/`, `src/Models/Locale.php` | [Data and runtime](runtime.md); Translator, Locale, DateRange, ChartJs, Report |
 | Provider clients and search read models | `src/Services/`, `src/Search/`, `src/Helpers/Mailer.php` | [Service integrations](integrations.md); Integrations and the selected provider class |
-| Module/API/CRUD generation | `src/Console/MakeCommand.php`, `bin/pair` | `pair:crud-review`; Generator |
-| Pair major upgrades | `scripts/upgrade-to-v*.php`, `UPGRADE_V4.md` | [Upgrade guide](upgrade.md) |
+| Module/API/CRUD generation | `src/Console/MakeCommand.php`, `bin/pair` | Choose `pair:module-workflow`, `pair:api-safety`, or `pair:crud-review` according to the generated deliverable. |
+| Pair dependency updates and major migrations | `scripts/upgrade-to-v*.php`, `UPGRADE_V4.md` | [Upgrade guide](upgrade.md) |
 
 For verification, locate the affected application's tests or the framework's nearby `tests/Unit/<component>` tests. Test infrastructure, installed code, copied assets, deployed PHP, and native client releases are separate evidence sources.

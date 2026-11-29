@@ -8,9 +8,13 @@ Inspect `Helpers/PwaConfig.php`, `PwaManifest.php`, `Core/Application.php`, and 
 
 Verify manifest URLs, service-worker URL/scope, cache version/update behavior, offline fallback, and the application's public path. Preserve cache exclusions for authenticated/private data, APIs, and mutations as appropriate to the actual worker strategy. Check installed-worker updates and fresh installations separately when changing lifecycle behavior. A manifest response alone does not prove installability or offline operation.
 
+In current Pair 4, `PairSW.js` can redirect an expired document navigation to the application's same-origin login while preserving the 401 payload for fetch/XHR. Verify both with the worker actually controlling the page and check the matching server response.
+
 ## Browser push
 
 Inspect `Push/Notification.php`, `SubscriptionRepository.php`, `PushDispatcher.php`, `WebPushSender.php`, `DeliveryResult.php`, `VapidConfig.php`, the subscription model/API, and `assets/PairPush.js` as relevant. Retain permission handling, endpoint validation, subscription ownership, VAPID configuration, payload limits, and revocation on expired subscriptions. Never expose a private VAPID key to browser code or fixtures.
+
+Pair 4.1.16 and later recognize Microsoft Edge WNS endpoints through `PushEndpoint::isSupported()`. For WNS delivery, check the installed `minishlink/web-push` version against `UPGRADE_V4.md` and preserve the library's WNS-specific sender handling.
 
 Browser Web Push, a provider such as OneSignal, and native APNs/FCM flows have different transports. Identify the real delivery path before applying Web Push assumptions. Test subscription changes with fixtures or a fake sender, without prompting real users or sending notifications unless requested.
 

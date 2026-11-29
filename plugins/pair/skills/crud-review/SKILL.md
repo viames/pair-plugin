@@ -1,6 +1,6 @@
 ---
 name: crud-review
-description: Complete or review generated Pair CRUD modules and resources. Use for scaffolding output or a requested CRUD review, rather than every ordinary module edit.
+description: Complete generated Pair CRUD modules and resources, or review CRUD as a whole. Use for scaffolding and for checks across the exposed list, read, create, update, and delete operations.
 ---
 
 # Pair CRUD completion

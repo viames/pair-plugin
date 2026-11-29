@@ -18,6 +18,8 @@ Use for Pair service clients and delivery workflows. Locate the installed client
 
 Paths are relative to `src/`. Check optional SDKs/extensions in the installed source and Composer metadata. A bundled client does not imply installed dependencies, credentials, enabled service, or a configured account. Retain Pair ORM/auth when using a bridge such as Supabase unless a broader migration was requested.
 
+Pair 4 anonymous, user-token and Realtime Supabase flows use `SUPABASE_ANON_KEY`. Keep the service-role key confined to server-side service-role operations.
+
 ## Preserve delivery semantics
 
 Inspect configuration keys without printing values. Use the application's existing transport injection, client factory, or adapter seam for local fixtures. A development environment may redirect recipients to real administrators; it does not guarantee that no messages leave the process. Honor any no-send/no-network instruction at the transport boundary.

@@ -1,6 +1,12 @@
-# Upgrading a Pair application
+# Updating the Pair dependency
 
-Read this only for a requested Pair major-version upgrade. Database migrations alone belong to `pair:migration-review`.
+Read this for a requested Pair dependency update or major-version migration. Database migrations alone belong to `pair:migration-review`.
+
+## Updates within the same major
+
+Confirm the target release using [Pair releases](https://github.com/viames/pair/releases) and Composer metadata. Read `UPGRADE_V4.md` or the upgrade notes for the source and target releases. Inspect Composer scripts and path repositories before updating. Target `viames/pair` and review any transitive lockfile changes. Verify the installed reference, affected behavior and any asset copies the app actually serves. PairMotion is opt-in and its asset requirements are described in [the frontend reference](../../frontend-forms/references/pair-motion.md).
+
+## Major-version migration
 
 Determine the installed starting version and review the target checkout's `UPGRADE_V4.md`, scripts, and application instructions. The current tool sequence is v1 -> v2 -> v3 -> v4; start at the application's actual major. Preserve local changes and use a clean working tree or verified backup for automated rewrites.
 

@@ -8,6 +8,8 @@ Pair browser sessions, legacy OAuth2 tokens, mobile `ApiToken` flows, and passke
 
 Preserve tenant scope, account eligibility, cookie/CSRF behavior, token expiry and revocation, and refresh semantics. Verify denied and expired access alongside success; never weaken an access check to make a new client work. Handle untrusted return URLs using the installed redirect rules.
 
+For expired Pair 4 web sessions, test document navigation to login and background requests that need the original 401 response. If the app uses PairSW, check the installed worker too. When Pair 1 and Pair 4 share a users table, check the password-hash and rehash settings described in `UPGRADE_V4.md` before changing login or password writes.
+
 ## Native contracts
 
 Current Pair 4 mobile auth lives in `src/Api/ApiController.php`; do not invent a `MobileAuthController` class from a test filename. Inspect `authAction()` and the application's overrides. Login, refresh, current-user, and logout flows differ from application-owned registration. Review actual routes, payloads, token/session identifiers, refresh rotation, logout/revocation, and public-action registration before changing either server or client.

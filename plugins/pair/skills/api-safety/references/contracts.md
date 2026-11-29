@@ -8,6 +8,8 @@ Use the installed `src/Api` and its tests as the method authority; older Pair ve
 
 `ApiResponse::jsonResponse()` and `errorResponse()` produce response objects. Legacy methods such as `respond()` may emit directly. Preserve the endpoint's dispatch model and public envelope. `ApiController` performs API setup in `boot()` and retains an `_init()` compatibility hook in current Pair 4: inspect the base and preserve required parent initialization before changing either hook.
 
+For HTTP negotiation and conditional requests, check the installed `Http/MediaType.php`, `AuthorizationHeader.php`, `HttpCache.php` and `EntityTag.php` as applicable. Preserve the difference between request `Content-Type` and response `Accept` negotiation, and keep authorization checks ahead of any conditional response for private data. Exercise the actual headers used by consumers and proxies.
+
 ## Read models and CRUD
 
 `ReadModel` includes `JsonSerializable` plus `toArray()`; satisfy both, using `ArraySerializableData` where the existing pattern does. `MapsFromRecord` supplies explicit record mapping. Inspect the installed generator for a complete example.

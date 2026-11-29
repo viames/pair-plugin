@@ -2,7 +2,7 @@
 
 Version-aware workflows for Pair PHP applications, with routing to the framework repository's own instructions for framework development.
 
-By **Viames Marino** · **MIT** · **0.3.0**
+By **Viames Marino** · **MIT** · **0.4.0**
 
 This directory is the standalone plugin. Public source and marketplace: [viames/pair-plugin](https://github.com/viames/pair-plugin). Install with `codex plugin marketplace add viames/pair-plugin`, then `codex plugin add pair@viames-pair`. Start a new chat. The release's marketplace ZIP includes the separate installable catalog; this standalone package contains only the plugin.
 
@@ -11,13 +11,13 @@ This directory is the standalone plugin. Public source and marketplace: [viames/
 - `pair:pair`: identify the installed version and route any Pair capability to its owning workflow or focused reference; handle requested major-version upgrades.
 - `pair:module-workflow`: application modules, explicit responses, typed state, and focused legacy fixes.
 - `pair:api-safety`: endpoint validation, access, write boundaries, read contracts, and OpenAPI.
-- `pair:frontend-forms`: forms, shared controls, and progressive HTML regions.
+- `pair:frontend-forms`: forms, shared controls, PairUI, and PairMotion.
 - `pair:migration-review`: database schema changes and data backfills.
 - `pair:crud-review`: generated CRUD completion and targeted review.
 
 `project-conventions` is consolidated into `pair`. When switching distributions, keep one active Pair plugin to avoid duplicate discovery. Existing user authorization and repository instructions remain applicable.
 
-Details for response/state contracts, API contracts, progressive regions, upgrades, data/runtime, authentication/mobile, integrations, and PWA/push live in linked references and are read only when needed. The [capability map](skills/pair/references/capabilities.md) covers the Pair 4 source areas and distinguishes Composer dist from repository-only documentation and native libraries. The plugin adds no MCP servers or application integrations.
+This version was reviewed against [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4). Each specialist links the references it needs, including [PairMotion](skills/frontend-forms/references/pair-motion.md). The [capability map](skills/pair/references/capabilities.md) helps locate Pair 4 components in the Composer distribution or framework repository.
 
 ## Models and scope
 

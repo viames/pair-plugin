@@ -6,11 +6,13 @@ Use the relevant section for Pair persistence, configuration, cache, jobs, diagn
 
 Inspect `Orm/ActiveRecord.php`, `Query.php`, `Collection.php`, `Database.php`, and one real model using the behavior. Preserve binds, nullability, date/time casts, relation loading, tenant scope, and transaction boundaries. Prefer existing relation/collection helpers when they express the query; do not assume another framework's eager-loading API exists. Measure repeated queries on changed list flows. Use `pair:migration-review` for schema/backfills and `pair:api-safety` for public serialization. Schema changes are not a routine requirement for a query fix.
 
+For composable writes, check `Database::transaction()` in the installed release. Current Pair 4 uses savepoints when a transaction already exists. Check rollback behavior at the caller's boundary and keep MySQL DDL semantics in mind. A connection using `utf8mb4` still requires compatible column character sets for four-byte characters.
+
 ## Configuration and caches
 
 Resolve the actual `Core/Env.php` keys and initialization order. Optional drivers and integrations must remain optional. Never dump `.env` or substitute application credentials for test fixtures.
 
-Inspect `Cache/Cache.php` and the configured file/Redis store. Preserve prefixes, TTL units, invalidation on writes, and user/tenant boundaries in keys. File metadata caches and `Http/HttpCache.php` have different owners and semantics from the data cache. Avoid a global cache clear as a routine test, and do not confuse cached private data with publicly cacheable HTTP output.
+Inspect `Cache/Cache.php` and the configured file/Redis store. Preserve prefixes, TTL units, invalidation on writes, and user/tenant boundaries in keys. For stale table or relation information, inspect `Cache/SchemaCache.php`, `Orm/Database.php`, and the owning migration runner. Check whether the app enables the persistent metadata cache with `PAIR_SCHEMA_CACHE_VERSION`. HTTP response caching is a separate boundary under `Http/HttpCache.php`. Prefer focused invalidation to a global cache clear.
 
 ## Jobs and diagnostics
 

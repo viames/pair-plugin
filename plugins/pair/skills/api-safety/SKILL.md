@@ -1,6 +1,6 @@
 ---
 name: api-safety
-description: Change or review a Pair PHP endpoint, request validation, authorization, serialization, or API contract. Use when endpoint behavior or its consumers are affected.
+description: Change or review Pair PHP endpoint behavior, including request validation, authorization, writable fields, serialization, and OpenAPI contracts.
 ---
 
 # Pair API changes
