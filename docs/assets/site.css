@@ -22,7 +22,7 @@ p{margin:0 0 20px}
 .button{display:inline-flex;padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--surface);font-size:15px}
 .section{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 .install{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px;margin-top:48px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:var(--code);border-radius:8px;font-size:15px;line-height:1.8}
+pre{white-space:pre-wrap;padding:20px;background:var(--code);border-radius:8px;font-size:15px;line-height:1.8}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .note{font-size:14px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
