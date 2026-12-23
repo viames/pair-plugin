@@ -31,4 +31,4 @@ Place the classes in separate files and follow the application's loading rules. 
 
 Use the web controller's immutable `input()` accessors for request extraction, followed by domain validation and authorization. Typed extraction alone does not establish validity or ownership.
 
-Choose the existing response contract deliberately: `page()` renders HTML, `json()` returns a JSON response, and `dataResponse()` / `problemResponse()` provide the web AJAX envelopes when present in the installed version. Changing an existing envelope requires reviewing its consumers. API controllers have their own helpers and middleware; see `pair:api-safety`.
+Choose the existing response contract deliberately: `page()` renders HTML, `json()` returns a JSON response, and `dataResponse()` / `problemResponse()` provide the web AJAX envelopes when present in the installed version. Changing an existing envelope requires reviewing its consumers. API controllers have their own helpers and middleware; see [`api-safety`](../../api-safety/SKILL.md).

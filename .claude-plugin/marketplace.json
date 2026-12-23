@@ -1,0 +1,12 @@
+{
+  "name": "viames-pair",
+  "metadata": { "description": "Skills for building and reviewing Pair PHP applications." },
+  "owner": { "name": "Viames Marino" },
+  "plugins": [
+    {
+      "name": "pair",
+      "source": "./plugins/pair",
+      "description": "Version-aware Pair PHP workflows for applications and framework development."
+    }
+  ]
+}

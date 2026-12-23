@@ -1,6 +1,6 @@
 # Authentication and mobile
 
-Use for Pair login, session, ACL, token, social-auth, passkey, or native-client work. Read the installed implementation and affected application entrypoint. Use `pair:api-safety` when the endpoint contract changes.
+Use for Pair login, session, ACL, token, social-auth, passkey, or native-client work. Read the installed implementation and affected application entrypoint. Use [`api-safety`](../../api-safety/SKILL.md) when the endpoint contract changes.
 
 ## Identify the actual access path
 

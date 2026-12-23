@@ -1,6 +1,6 @@
 # PWA and push
 
-Use for Pair installability, service workers, browser push, or browser-helper lifecycle work. For form/region behavior use `pair:frontend-forms`; do not add a second navigation or enhancement owner.
+Use for Pair installability, service workers, browser push, or browser-helper lifecycle work. For form/region behavior use [`frontend-forms`](../../frontend-forms/SKILL.md); do not add a second navigation or enhancement owner.
 
 ## PWA and browser assets
 

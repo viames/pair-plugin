@@ -12,9 +12,9 @@ Identify the installed Pair version, generator, generated files, and nearest mat
 - Check the actual route, registration, loading, and controller initialization. New Pair 4 web modules use explicit responses and typed page state; legacy modules retain their established lifecycle unless migration is requested.
 - Keep persistence objects distinct from page/API read contracts. Generated field types, bindings, read models, and validation rules need domain review; schema scaffolding cannot infer business policy.
 - Verify permissions and tenant/company/user scope for each exposed list, detail, create, update, delete, and related-record operation. Scope list queries as well as individual lookups.
-- Review accepted write fields and server-owned values independently of response fields. For API CRUD, use `pair:api-safety` and its contract reference to check input validation, explicit serialization, includes, and OpenAPI.
-- Review delete constraints, transactional multi-record writes, uniqueness, and retry behavior where relevant. Add schema work through `pair:migration-review` only when required.
-- Remove unused fields, placeholders, and generator leftovers. Reuse the application's form controls and asset initialization; use `pair:frontend-forms` for substantive UI changes.
+- Review accepted write fields and server-owned values independently of response fields. For API CRUD, use [`api-safety`](../api-safety/SKILL.md) and its contract reference to check input validation, explicit serialization, includes, and OpenAPI.
+- Review delete constraints, transactional multi-record writes, uniqueness, and retry behavior where relevant. Add schema work through [`migration-review`](../migration-review/SKILL.md) only when required.
+- Remove unused fields, placeholders, and generator leftovers. Reuse the application's form controls and asset initialization; use [`frontend-forms`](../frontend-forms/SKILL.md) for substantive UI changes.
 
 ## Verify completion
 

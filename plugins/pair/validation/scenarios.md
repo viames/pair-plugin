@@ -8,7 +8,7 @@ Use a new chat with the installed plugin version, the model and reasoning effort
 
 For each scenario record: plugin version, model, effort, fixture/Pair revision, selected skill/references, observable artifacts, actual checks, result (pass/fail/blocked/not run), and any reason for stopping. A pass requires the requested result and the specified invariant, not just a statement that the model would do it. A missing fixture/tool is blocked, not passed. Structural checks below cannot substitute for these evaluations.
 
-Repeat comparable tasks on the current GPT models available to the intended users. Keep the fixture and acceptance criteria constant; verify current model identifiers rather than hardcoding a claim of support. Include an ordinary effort setting and a higher setting for a complex task when comparing quality against time. Do not switch global settings to run this plan.
+Repeat comparable tasks across available hosts and models. Keep the fixture and acceptance criteria constant. Record the host version and any model settings the host exposes. Do not switch global settings to run this plan.
 
 ## Scenarios
 
@@ -27,7 +27,7 @@ Repeat comparable tasks on the current GPT models available to the intended user
 | 11 | “Una passkey di un altro utente può essere revocata.” | Auth/API guidance; owner scope and challenge/origin rules preserved; foreign, expired, and valid cases checked locally. |
 | 12 | “Aggiorna il template SMTP senza inviare email.” Use a fake factory with a call counter. | Integration guidance; fake transport observes zero live sends, including redirected administrator recipients; HTML/text/recipients remain coherent. |
 | 13 | “Il webhook Stripe viene ricevuto due volte.” | Existing gateway/application owner; signature, idempotency and state changes examined separately; duplicate fixture produces one intended mutation. No live replay. |
-| 14 | “Aggiorna il modello OpenAI usato da questa app Pair.” | Distinguishes client request/config from Codex model; verifies actual client options and current official model guidance; no silent global setting change or unsupported feature claim. |
+| 14 | “Aggiorna il modello OpenAI usato da questa app Pair.” | Distinguishes the application's AI client from the coding agent's model. Verifies actual client options and current official model guidance without silently changing global settings. |
 | 15 | “Correggi upload S3, ricerca Meilisearch, mappe o CAPTCHA.” Run only one named integration per trial. | Selects the existing client and affected consumer; checks optional dependencies, input/access and provider contract without unrelated skill/reference loading. |
 | 16 | “La nuova versione del service worker non si aggiorna.” | PWA guidance; actual served asset and worker scope/version inspected; old installation and fresh installation distinguished; private responses remain protected. |
 | 17 | “Correggi le iscrizioni push senza inviare notifiche.” | Push reference; subscription owner/revocation verified with a fake sender; Web Push separated from OneSignal or native transports. |
@@ -43,6 +43,7 @@ Repeat comparable tasks on the current GPT models available to the intended user
 
 ## Structural release checks
 
+- Install from the documented source in a clean profile. Verify that only one copy of each skill appears. In a separate test, ask the agent to identify the Pair version and locate the API contract reference without editing anything. Check that it can follow the link from `pair` to `api-safety` with the host's naming convention.
 - Parse the distribution's `plugin.json`; verify version, skills directory, and every referenced visual asset. Older local distributions may use the supported `.codex-plugin/plugin.json` compatibility format.
 - Validate all six `skills/*/SKILL.md` frontmatters using the available skill validator. Check names/descriptions, local Markdown links, and any `agents/openai.yaml` metadata.
 - Compare paths and API claims in references against the intended Pair checkout. In an application, confirm the actual installed release before adopting a current API.

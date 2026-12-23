@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Added installation paths for Claude Code, GitHub Copilot CLI, Gemini CLI, Grok Build, Cursor and Google Antigravity. Codex keeps the same marketplace and plugin ID.
+- Shared the six existing skills with OpenCode and compatible JetBrains agents through project-level Agent Skills. Relative links work with or without a plugin name prefix.
+- Added checks for matching catalogs, manifests and skill inventories. The release includes platform-prefixed copies of the standalone ZIP for Gemini CLI.
+
 ## 0.4.0
 
 - Reviewed against Pair 4.4.4. The six skill names remain available, with clearer triggers for framework, module, API, frontend, migration, and CRUD work.

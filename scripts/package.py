@@ -34,8 +34,15 @@ def package():
     marketplace_zip = output / f"pair-{version}-marketplace.zip"
     archive(plugin_zip, [path for path in paths if path.is_relative_to(PLUGIN)], PLUGIN)
     archive(marketplace_zip, paths, ROOT)
+    # Gemini CLI needs a platform prefix when a GitHub release has multiple assets.
+    # All platforms use the exact same portable archive, including hidden manifests.
+    bundles = [plugin_zip, marketplace_zip]
+    for platform in ("darwin", "linux", "win32"):
+        alias = output / f"{platform}.{plugin_zip.name}"
+        alias.write_bytes(plugin_zip.read_bytes())
+        bundles.append(alias)
     checksums = "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
-                        for path in (plugin_zip, marketplace_zip))
+                        for path in bundles)
     (output / "SHA256SUMS").write_text(checksums, encoding="utf-8", newline="\n")
     print(checksums, end="")
 

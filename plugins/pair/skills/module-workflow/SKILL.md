@@ -5,7 +5,7 @@ description: Implement or refactor Pair PHP web modules, including routing, cont
 
 # Pair module workflow
 
-Read repository instructions and the affected controller, its state/model/service classes, and relevant layouts. Verify the installed Pair version and controller base; use `pair:pair` if context is unclear.
+Read repository instructions and the affected controller, its state/model/service classes, and relevant layouts. Verify the installed Pair version and controller base; use [`pair`](../pair/SKILL.md) if context is unclear.
 
 ## Pair 4 modules
 
@@ -25,4 +25,4 @@ Keep a focused fix compatible with its current `Pair\Core\Controller`, model, an
 
 Resolve request IDs through the application's tenant/company/user scope before reading or changing records. Preserve access checks and transaction boundaries. Use existing ORM relations and collections where appropriate and check repeated queries on lists.
 
-Load `pair:api-safety` for changed API behavior, `pair:frontend-forms` for substantive UI behavior, or `pair:migration-review` for schema changes. Check the affected response/state contract and failure path; preserve repository language, docblock, and delivery requirements.
+Load [`api-safety`](../api-safety/SKILL.md) for changed API behavior, [`frontend-forms`](../frontend-forms/SKILL.md) for substantive UI behavior, or [`migration-review`](../migration-review/SKILL.md) for schema changes. Check the affected response/state contract and failure path; preserve repository language, docblock, and delivery requirements.

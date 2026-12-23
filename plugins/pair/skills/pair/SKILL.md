@@ -15,19 +15,21 @@ Pair 4 applications can contain legacy modules. Inspect the affected controller'
 
 ## Choose the owning workflow
 
+Use the skill names below as listed by your host. Some hosts prefix them with the plugin name, for example `pair:api-safety`. If a skill is unavailable by name, follow its relative link in this package.
+
 | Requested work | Skill |
 | --- | --- |
-| Application module feature, bug, or refactor | `pair:module-workflow` |
-| Endpoint, authorization, validation, or API contract | `pair:api-safety` |
-| Layout, form, module JavaScript, progressive UI, or PairMotion | `pair:frontend-forms` |
-| Database schema or data migration | `pair:migration-review` |
-| Generated CRUD completion or CRUD-specific review | `pair:crud-review` |
+| Application module feature, bug, or refactor | [`module-workflow`](../module-workflow/SKILL.md) |
+| Endpoint, authorization, validation, or API contract | [`api-safety`](../api-safety/SKILL.md) |
+| Layout, form, module JavaScript, progressive UI, or PairMotion | [`frontend-forms`](../frontend-forms/SKILL.md) |
+| Database schema or data migration | [`migration-review`](../migration-review/SKILL.md) |
+| Generated CRUD completion or CRUD-specific review | [`crud-review`](../crud-review/SKILL.md) |
 | ORM, queries, cache, configuration, jobs, diagnostics, packages, or localization | [Data and runtime](references/runtime.md) |
 | Login, sessions, ACL, OAuth, passkeys, or native mobile contracts | [Authentication and mobile](references/auth-mobile.md) |
 | Mail, payments, AI, storage, maps, search, anti-bot, or messaging | [Service integrations](references/integrations.md) |
 | PWA, service workers, browser push, or copied browser helpers | [PWA and push](references/pwa-push.md) |
 
-Use one primary specialist and only companions needed by changed behavior. For example, a generated CRUD completion starts with `pair:crud-review`; a focused fix to a live endpoint starts with `pair:api-safety`, even if that endpoint was generated.
+Use one primary specialist and only companions needed by changed behavior. For example, a generated CRUD completion starts with [`crud-review`](../crud-review/SKILL.md); a focused fix to a live endpoint starts with [`api-safety`](../api-safety/SKILL.md), even if that endpoint was generated.
 
 Load only the references needed for the task. For an unfamiliar component, use the [capability map](references/capabilities.md) to locate its code and documentation.
 
@@ -37,4 +39,4 @@ For framework development, follow that checkout's `AGENTS.md` and `SKILL.md` and
 
 Reuse the project's shared classes, controls, translations, and asset pipeline. Respect the requested edit or read-only scope and existing authorization for commit, push, and release. Verify the changed behavior in its actual entry point and distinguish implementation, release, and production verification when applicable.
 
-The host controls Codex's model and reasoning effort. Report the settings actually used when asked. A Pair application's provider configuration is independent.
+The host controls the model and reasoning effort. When asked, report only settings the host exposes. A Pair application's provider configuration is independent.

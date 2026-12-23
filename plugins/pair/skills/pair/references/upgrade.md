@@ -1,6 +1,6 @@
 # Updating the Pair dependency
 
-Read this for a requested Pair dependency update or major-version migration. Database migrations alone belong to `pair:migration-review`.
+Read this for a requested Pair dependency update or major-version migration. Database migrations alone belong to [`migration-review`](../../migration-review/SKILL.md).
 
 ## Updates within the same major
 

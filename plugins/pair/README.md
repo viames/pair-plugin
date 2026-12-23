@@ -1,34 +1,41 @@
-# Pair plugin for Codex
+# Pair for coding agents
 
-Version-aware workflows for Pair PHP applications, with routing to the framework repository's own instructions for framework development.
+Six skills for Pair PHP applications and framework development. The agent checks the installed version and consults the references needed for the task.
 
-By **Viames Marino** · **MIT** · **0.4.0**
+By **Viames Marino** · **MIT** · **0.5.0**
 
-This directory is the standalone plugin. Public source and marketplace: [viames/pair-plugin](https://github.com/viames/pair-plugin). Install with `codex plugin marketplace add viames/pair-plugin`, then `codex plugin add pair@viames-pair`. Start a new chat. The release's marketplace ZIP includes the separate installable catalog; this standalone package contains only the plugin.
+## Install
+
+Choose one method from the [installation guide](https://github.com/viames/pair-plugin#install). This directory is the standalone package. Keep its hidden folders and `skills/` together. The separate marketplace ZIP includes the catalogs.
+
+- **Codex** — `codex plugin marketplace add viames/pair-plugin`, then `codex plugin add pair@viames-pair`.
+- **Claude Code** — `/plugin install pair --marketplace viames/pair-plugin`.
+- **GitHub Copilot CLI** — `copilot plugin marketplace add viames/pair-plugin`, then `copilot plugin install pair@viames-pair`.
+- **Gemini CLI**, **Grok Build** or **Antigravity** — pass the absolute path of this extracted directory to `gemini extensions install`, `grok plugin install` or `agy plugin install`.
+- **Cursor** — extract this package to `~/.cursor/plugins/local/pair/` and reload the editor.
+- **OpenCode** and compatible **JetBrains** agents — install the six folders under `skills/` together in the project's `.agents/skills/` after checking for name conflicts.
+
+Start a new chat in the project. Try asking “Use Pair to identify the installed framework version and explain the response contract of the orders module.”
 
 ## Included skills
 
-- `pair:pair`: identify the installed version and route any Pair capability to its owning workflow or focused reference; handle requested major-version upgrades.
-- `pair:module-workflow`: application modules, explicit responses, typed state, and focused legacy fixes.
-- `pair:api-safety`: endpoint validation, access, write boundaries, read contracts, and OpenAPI.
-- `pair:frontend-forms`: forms, shared controls, PairUI, and PairMotion.
-- `pair:migration-review`: database schema changes and data backfills.
-- `pair:crud-review`: generated CRUD completion and targeted review.
+| Skill | When to use it |
+| --- | --- |
+| [pair](skills/pair/SKILL.md) | Identify the installed version, select a workflow or plan a requested upgrade |
+| [module-workflow](skills/module-workflow/SKILL.md) | Work on application modules, explicit responses, typed state and legacy fixes |
+| [api-safety](skills/api-safety/SKILL.md) | Review endpoint validation, access, write boundaries, read contracts and OpenAPI |
+| [frontend-forms](skills/frontend-forms/SKILL.md) | Work on forms, shared controls, PairUI and PairMotion |
+| [migration-review](skills/migration-review/SKILL.md) | Review database schema changes and data backfills |
+| [crud-review](skills/crud-review/SKILL.md) | Complete generated CRUD and verify exposed operations |
 
-`project-conventions` is consolidated into `pair`. When switching distributions, keep one active Pair plugin to avoid duplicate discovery. Existing user authorization and repository instructions remain applicable.
+Hosts may prefix skill names with `pair:`. The former `project-conventions` skill is part of `pair`. Keep one active copy per agent.
 
-This version was reviewed against [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4). Each specialist links the references it needs, including [PairMotion](skills/frontend-forms/references/pair-motion.md). The [capability map](skills/pair/references/capabilities.md) helps locate Pair 4 components in the Composer distribution or framework repository.
+The framework guidance was reviewed against [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4). Each specialist links to the references it needs, including [PairMotion](skills/frontend-forms/references/pair-motion.md). The [capability map](skills/pair/references/capabilities.md) locates components in Composer distributions and framework checkouts.
 
-## Models and scope
+## Scope and verification
 
-The skills are model-independent instructions. They neither select the GPT model running Codex nor change the model used by a Pair application's `OpenAIClient`. The host supplies model availability, reasoning controls, tools, and execution permissions. No model-specific hooks, API credentials, or runtime dependencies are required by this plugin.
+The host supplies the model, reasoning controls, tools and execution permissions. The plugin leaves the agent's model and the application's AI client settings unchanged. It needs no credentials, hooks, MCP server or runtime dependencies. The PHP application needs its usual development environment.
 
-Descriptions and references follow current [OpenAI skill guidance](https://developers.openai.com/plugins/build/skills) and the [GPT-6 skill review guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra): focused discovery, conditional references, explicit user intent, and completion of authorized work. This is a design alignment, not a claim of measured performance on every GPT model. The public package uses portable `plugin.json` with OpenAI presentation metadata, following the [packaging documentation](https://developers.openai.com/plugins/build/plugins).
+After an update, check the installed version and start a fresh chat. Use the [regression scenarios](validation/scenarios.md) in a disposable application to assess routing and behavior separately from installation. Preserve other plugins and settings when switching versions.
 
-## Validation and updates
-
-Use [the regression scenarios](validation/scenarios.md) to test routing and actual results in a disposable application with the target model and reasoning effort. Validate skill frontmatter, manifest/asset paths, and local reference links for each release. Structural validation does not establish behavioral quality.
-
-Update the marketplace source, increment the plugin version, and reinstall/refresh through the host's supported plugin controls. Check that the installed cache matches the source, then test in a new chat; an existing chat may retain previously loaded skill instructions. Preserve other plugins and host settings. Do not remove a source or personal copy merely because an old configuration entry exists; first establish which copy is actually loaded.
-
-See [privacy](PRIVACY.md) and the [MIT license](LICENSE). This skills-only plugin has no MCP server; GitHub distribution does not imply approval in OpenAI's directory.
+See [privacy](PRIVACY.md) and the [MIT license](LICENSE). This is an independent GitHub distribution.

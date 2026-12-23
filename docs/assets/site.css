@@ -22,6 +22,11 @@ p{margin:0 0 20px}
 .button{display:inline-flex;padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--surface);font-size:15px}
 .section{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 .install{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px;margin-top:48px}
+details{border-top:1px solid var(--line);overflow-wrap:anywhere}
+summary{padding-block:14px;color:var(--accent);font-weight:600;cursor:pointer}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details pre{margin:0 0 16px}
+.install .note{margin:16px 0 0}
 pre{white-space:pre-wrap;padding:20px;background:var(--code);border-radius:8px;font-size:15px;line-height:1.8}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .note{font-size:14px;color:var(--muted)}

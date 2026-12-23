@@ -30,6 +30,6 @@ For anti-bot work, preserve both browser integration and server verification. Fo
 
 ## AI clients and model choice
 
-The GPT model running Codex and the model configured in a Pair application's AI client are independent. Updating this plugin does not upgrade `OpenAIClient`, its default model, or the application's environment. Inspect the installed client's methods, accepted options, and tests; do not promise streaming, tools, modalities, or model parameters merely because the provider offers them.
+The model running the coding agent and the model configured in a Pair application's AI client are independent. Updating this plugin does not upgrade `OpenAIClient`, its default model, or the application's environment. Inspect the installed client's methods, accepted options, and tests; do not promise streaming, tools, modalities, or model parameters merely because the provider offers them.
 
-For a requested OpenAI model/API change, use current official OpenAI guidance and the available OpenAI setup workflow when credentials are required. Respect an explicitly selected model. Keep this plugin model-independent and verify the actual configured model and supported request fields; never silently change global Codex or application model settings.
+For a requested OpenAI model/API change, use current official OpenAI guidance and the available OpenAI setup workflow when credentials are required. Respect an explicitly selected model. Keep this plugin model-independent and verify the actual configured model and supported request fields; never silently change global agent or application model settings.

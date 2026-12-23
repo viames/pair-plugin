@@ -13,7 +13,7 @@ SKILLS = {"pair", "api-safety", "module-workflow", "frontend-forms",
           "migration-review", "crud-review"}
 ROOT_FILES = {"README.md", "README.it.md", "LICENSE", "CHANGELOG.md", "PUBLISHING.md",
               "requirements-dev.txt", ".gitignore", ".gitattributes"}
-ROOT_DIRS = {".agents", ".github", "docs", "plugins", "scripts"}
+ROOT_DIRS = {".agents", ".claude-plugin", ".cursor-plugin", ".github", "docs", "plugins", "scripts"}
 IGNORED = {".git", ".venv", "artifacts", "__pycache__", ".DS_Store"}
 
 
@@ -50,10 +50,36 @@ def local_path(base, value, boundary=ROOT):
     return target
 
 
+def validate_hosts(manifest, catalog):
+    """Keep the host-specific entry points on the same portable, skills-only package."""
+    common = {key: manifest[key] for key in ("name", "version", "description")}
+    gemini = json.loads((PLUGIN / "gemini-extension.json").read_text(encoding="utf-8"))
+    require(gemini == common, "Gemini extension metadata mismatch")
+
+    details = {key: manifest[key] for key in ("author", "homepage", "repository", "license")}
+    for folder in (".claude-plugin", ".cursor-plugin"):
+        host = json.loads((PLUGIN / folder / "plugin.json").read_text(encoding="utf-8"))
+        if folder == ".cursor-plugin":
+            local_path(PLUGIN, host.pop("logo"), PLUGIN)
+        require(host == common | details, f"Plugin metadata mismatch in {folder}")
+
+        # Copilot also reads the Claude marketplace. Leave versioning to the plugin.
+        index = json.loads((ROOT / folder / "marketplace.json").read_text(encoding="utf-8"))
+        require(index["name"] == catalog["name"], f"Wrong marketplace name in {folder}")
+        require(index["owner"]["name"] == manifest["author"]["name"], f"Wrong owner in {folder}")
+        require(index["plugins"] == [{
+            "name": manifest["name"],
+            "source": catalog["plugins"][0]["source"]["path"],
+            "description": manifest["description"],
+        }], f"Wrong plugin entry in {folder}")
+
+
 def validate():
     """Check metadata and references; this is not a model behavior evaluation."""
     inventory = files()
     manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
+    require(manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            "Unexpected Agent Plugins schema")
     require(manifest["name"] == "pair", "Unexpected plugin name")
     require(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "Invalid version")
     require(manifest["license"] == "MIT", "License mismatch")
@@ -73,8 +99,11 @@ def validate():
     require(entry["name"] == "pair" and entry["source"]["source"] == "local",
             "Invalid marketplace source")
     require(local_path(ROOT, entry["source"]["path"]) == PLUGIN, "Wrong plugin source")
+    validate_hosts(manifest, catalog)
 
     skills = list((PLUGIN / "skills").glob("*/SKILL.md"))
+    require(set(skills) == {path for path in inventory if path.name == "SKILL.md"},
+            "All hosts must share one skill tree")
     require({path.parent.name for path in skills} == SKILLS, "Skill inventory mismatch")
     for path in skills:
         content = path.read_text(encoding="utf-8")

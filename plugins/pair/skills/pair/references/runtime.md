@@ -4,7 +4,7 @@ Use the relevant section for Pair persistence, configuration, cache, jobs, diagn
 
 ## ORM, queries, and read contracts
 
-Inspect `Orm/ActiveRecord.php`, `Query.php`, `Collection.php`, `Database.php`, and one real model using the behavior. Preserve binds, nullability, date/time casts, relation loading, tenant scope, and transaction boundaries. Prefer existing relation/collection helpers when they express the query; do not assume another framework's eager-loading API exists. Measure repeated queries on changed list flows. Use `pair:migration-review` for schema/backfills and `pair:api-safety` for public serialization. Schema changes are not a routine requirement for a query fix.
+Inspect `Orm/ActiveRecord.php`, `Query.php`, `Collection.php`, `Database.php`, and one real model using the behavior. Preserve binds, nullability, date/time casts, relation loading, tenant scope, and transaction boundaries. Prefer existing relation/collection helpers when they express the query; do not assume another framework's eager-loading API exists. Measure repeated queries on changed list flows. Use [`migration-review`](../../migration-review/SKILL.md) for schema/backfills and [`api-safety`](../../api-safety/SKILL.md) for public serialization. Schema changes are not a routine requirement for a query fix.
 
 For composable writes, check `Database::transaction()` in the installed release. Current Pair 4 uses savepoints when a transaction already exists. Check rollback behavior at the caller's boundary and keep MySQL DDL semantics in mind. A connection using `utf8mb4` still requires compatible column character sets for four-byte characters.
 

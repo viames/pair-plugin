@@ -1,0 +1,11 @@
+{
+  "name": "viames-pair",
+  "owner": { "name": "Viames Marino" },
+  "plugins": [
+    {
+      "name": "pair",
+      "source": "./plugins/pair",
+      "description": "Version-aware Pair PHP workflows for applications and framework development."
+    }
+  ]
+}
