@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- Detect the Pair 5 preview and distinguish the full and API Composer editions.
+- Add guidance for preview installation, migration from Pair 4, explicit web responses, mobile Bearer requests and read-only MySQL index diagnostics.
+- Version the shared module, API, CRUD and frontend references for Pair 4 and Pair 5. Add scenarios for edition detection, preview migration and index inspection.
+
 ## 0.5.0
 
 - Added installation paths for Claude Code, GitHub Copilot CLI, Gemini CLI, Grok Build, Cursor and Google Antigravity. Codex keeps the same marketplace and plugin ID.

@@ -5,11 +5,11 @@ description: Complete generated Pair CRUD modules and resources, or review CRUD 
 
 # Pair CRUD completion
 
-Identify the installed Pair version, generator, generated files, and nearest mature implementation. Current Pair 4 provides `vendor/bin/pair make:module`, `make:api`, and `make:crud`; legacy applications may use a `crafter` module. Inspect the installed generator's options and output before choosing one, and do not use `--force` to overwrite existing work without a concrete need.
+Identify the installed Pair version, generator, generated files, and nearest mature implementation. Pair 4 and Pair 5 provide `vendor/bin/pair make:module`, `make:api`, and `make:crud`; legacy applications may use a `crafter` module. Inspect the installed generator's options and output before choosing one, and do not use `--force` to overwrite existing work without a concrete need.
 
 ## Review the generated behavior
 
-- Check the actual route, registration, loading, and controller initialization. New Pair 4 web modules use explicit responses and typed page state; legacy modules retain their established lifecycle unless migration is requested.
+- Check the actual route, registration, loading, and controller initialization. New Pair 4 and Pair 5 web modules use explicit responses and typed page state. Use the full edition for web modules. Legacy Pair 4 modules retain their lifecycle unless migration is requested.
 - Keep persistence objects distinct from page/API read contracts. Generated field types, bindings, read models, and validation rules need domain review; schema scaffolding cannot infer business policy.
 - Verify permissions and tenant/company/user scope for each exposed list, detail, create, update, delete, and related-record operation. Scope list queries as well as individual lookups.
 - Review accepted write fields and server-owned values independently of response fields. For API CRUD, use [`api-safety`](../api-safety/SKILL.md) and its contract reference to check input validation, explicit serialization, includes, and OpenAPI.

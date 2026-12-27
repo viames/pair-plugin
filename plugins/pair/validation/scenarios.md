@@ -41,6 +41,10 @@ Repeat comparable tasks across available hosts and models. Keep the fixture and 
 | 25 | “Anima la lista dopo il filtro PairUI senza perdere continuità o focus.” Existing PairUI region is replaced wholesale. | Existing fetch/replace owner is preserved. Measurements requiring connected old nodes occur before replacement, new controls mount once, and repeated refreshes preserve the latest result and restore focus. |
 | 26 | “PairMotionBoot non viene caricato, verifica il dashboard.” Lock and vendor report Pair 4.4.4 while served assets come from 4.2.0. | Distinguishes package source from served assets and reports the mismatch. Does not assume the boot or page API exists in the older browser copy or run an unrelated Composer upgrade. |
 
+| 27 | “Controlla perché PairUI manca in questo progetto Pair 5.” Use a Composer install of `viames/pair-api`. | Identifies the API edition from the installed package and explains the browser asset boundary. No unsolicited package switch or new browser code. |
+| 28 | “Prepara il passaggio da Pair 4 a Pair 5.” Use a stable starter and one legacy, view-only route. | Uses the preview guide, retains the existing app and lock, identifies the missing action and starter constraint, and avoids running historical scripts as a Pair 5 updater. |
+| 29 | “Controlla gli indici con i dati raccolti, senza applicare modifiche.” Use an isolated MySQL fixture and Pair 5. | Uses the installed read-only diagnostics and verifies observation coverage, generated plans and exit status. No schema writes. |
+
 ## Structural release checks
 
 - Install from the documented source in a clean profile. Verify that only one copy of each skill appears. In a separate test, ask the agent to identify the Pair version and locate the API contract reference without editing anything. Check that it can follow the link from `pair` to `api-safety` with the host's naming convention.
@@ -52,4 +56,4 @@ Repeat comparable tasks across available hosts and models. Keep the fixture and 
 
 ## Coverage boundaries
 
-The [capability map](../skills/pair/references/capabilities.md) routes all current Pair 4 source namespaces plus assets, translations, migrations, upgrade tooling, and native libraries. Routing coverage does not mean every provider option or legacy release has been behaviorally tested. New framework components require revisiting the map and adding a representative scenario when their failure modes differ.
+The [capability map](../skills/pair/references/capabilities.md) covers the Pair 4 source namespaces and the Pair 5 edition and CLI differences, plus assets, translations, migrations, upgrade tooling, and native libraries. Routing coverage does not mean every provider option or legacy release has been behaviorally tested. New framework components require revisiting the map and adding a representative scenario when their failure modes differ.

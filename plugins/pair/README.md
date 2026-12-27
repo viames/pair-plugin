@@ -2,7 +2,7 @@
 
 Six skills for Pair PHP applications and framework development. The agent checks the installed version and consults the references needed for the task.
 
-By **Viames Marino** · **MIT** · **0.5.0**
+By **Viames Marino** · **MIT** · **0.5.1**
 
 ## Install
 
@@ -30,7 +30,7 @@ Start a new chat in the project. Try asking “Use Pair to identify the installe
 
 Hosts may prefix skill names with `pair:`. The former `project-conventions` skill is part of `pair`. Keep one active copy per agent.
 
-The framework guidance was reviewed against [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4). Each specialist links to the references it needs, including [PairMotion](skills/frontend-forms/references/pair-motion.md). The [capability map](skills/pair/references/capabilities.md) locates components in Composer distributions and framework checkouts.
+The [Pair 5 preview reference](skills/pair/references/pair-5.md) covers edition selection and migration from stable Pair 4. Each specialist links to the references it needs, including [PairMotion](skills/frontend-forms/references/pair-motion.md). The [capability map](skills/pair/references/capabilities.md) locates components in Composer distributions and framework checkouts.
 
 ## Scope and verification
 

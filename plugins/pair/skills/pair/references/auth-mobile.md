@@ -12,7 +12,9 @@ For expired Pair 4 web sessions, test document navigation to login and backgroun
 
 ## Native contracts
 
-Current Pair 4 mobile auth lives in `src/Api/ApiController.php`; do not invent a `MobileAuthController` class from a test filename. Inspect `authAction()` and the application's overrides. Login, refresh, current-user, and logout flows differ from application-owned registration. Review actual routes, payloads, token/session identifiers, refresh rotation, logout/revocation, and public-action registration before changing either server or client.
+Built-in Pair 4 and Pair 5 mobile auth lives in `src/Api/ApiController.php`; do not invent a `MobileAuthController` class from a test filename. Inspect `authAction()` and the application's overrides. Login, refresh, current-user, and logout flows differ from application-owned registration. Review actual routes, payloads, token/session identifiers, refresh rotation, logout/revocation, and public-action registration before changing either server or client.
+
+In Pair 5 a supplied Bearer credential takes precedence over a web session ID and skips web session cleanup. The built-in user and token are validated together. The locale is applied when `Translator::getInstance()` is used. Token metadata access rechecks the token when needed. Test a rotated, expired or revoked token and requests overlapping refresh on a disposable app. Use the [versioned migration guide](https://github.com/viames/pair/blob/v5/UPGRADE_V5.md#before-leaving-pair-4) and installed source for precise behavior.
 
 The repository contains `docs/MOBILE_AUTH_APP_SETUP.md`, `docs/MOBILE_IOS_STACK.md`, `docs/MOBILE_ANDROID_STACK.md`, `mobile/ios/PairMobileKit`, and `mobile/android/PairMobileAndroid`. These are excluded from Composer dist; consult a matching framework checkout or the official wiki's Mobile pages when absent in vendor. Client compilation or simulator success does not prove a production endpoint, physical-device association, or store release.
 

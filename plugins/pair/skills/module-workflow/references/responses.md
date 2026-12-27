@@ -1,4 +1,4 @@
-# Pair 4 responses and state
+# Pair 4 and Pair 5 responses and state
 
 Confirm these APIs in the installed release. In an application, inspect `vendor/viames/pair/src`; in the framework checkout, inspect `src`. `Web/Controller.php`, `Web/PageResponse.php`, `Http/Input.php`, and `Data/ReadModel.php` own these contracts.
 

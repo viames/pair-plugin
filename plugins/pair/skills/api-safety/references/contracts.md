@@ -1,4 +1,4 @@
-# Pair 4 API contracts
+# Pair 4 and Pair 5 API contracts
 
 Use the installed `src/Api` and its tests as the method authority; older Pair versions and legacy helpers differ.
 
@@ -6,7 +6,7 @@ Use the installed `src/Api` and its tests as the method authority; older Pair ve
 
 `Request::validateOrResponse()` returns validated data or `ApiErrorResponse`; `validateObjectOrResponse()` returns `RequestData` or `ApiErrorResponse`. Return an error response before using the result as domain input. `RequestData::fromArray()` maps already validated values; implementing it does not install validation rules.
 
-`ApiResponse::jsonResponse()` and `errorResponse()` produce response objects. Legacy methods such as `respond()` may emit directly. Preserve the endpoint's dispatch model and public envelope. `ApiController` performs API setup in `boot()` and retains an `_init()` compatibility hook in current Pair 4: inspect the base and preserve required parent initialization before changing either hook.
+`ApiResponse::jsonResponse()` and `errorResponse()` produce response objects. Legacy methods such as `respond()` may emit directly. Preserve the endpoint's dispatch model and public envelope. `ApiController` performs API setup in `boot()` and retains an `_init()` compatibility hook in Pair 4 and Pair 5: inspect the base and preserve required parent initialization before changing either hook. For Pair 5, see the [removed response helpers](../../pair/references/pair-5.md#runtime-boundaries) before touching a legacy endpoint.
 
 For HTTP negotiation and conditional requests, check the installed `Http/MediaType.php`, `AuthorizationHeader.php`, `HttpCache.php` and `EntityTag.php` as applicable. Preserve the difference between request `Content-Type` and response `Accept` negotiation, and keep authorization checks ahead of any conditional response for private data. Exercise the actual headers used by consumers and proxies.
 

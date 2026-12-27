@@ -4,7 +4,7 @@ Use for Pair installability, service workers, browser push, or browser-helper li
 
 ## PWA and browser assets
 
-Inspect `Helpers/PwaConfig.php`, `PwaManifest.php`, `Core/Application.php`, and the relevant `assets/PairPWA.js`, `PairSW.js`, `PairDevice.js`, `PairRouter.js`, or `PairSkeleton.js`. Follow the application's copy and versioning pipeline; PHP package installation does not establish which browser assets are served. The presence of `PairRouter.js` does not authorize introducing a global client router.
+In Pair 4, inspect `Helpers/PwaConfig.php` and `PwaManifest.php` if used. In Pair 5, the app owns the manifest and worker configuration. The full edition retains browser assets and both editions retain server-side push. Inspect `Core/Application.php` and the relevant `assets/PairPWA.js`, `PairSW.js`, `PairDevice.js`, `PairRouter.js`, or `PairSkeleton.js`. Follow the application's copy and versioning pipeline; PHP package installation does not establish which browser assets are served. The presence of `PairRouter.js` does not authorize introducing a global client router.
 
 Verify manifest URLs, service-worker URL/scope, cache version/update behavior, offline fallback, and the application's public path. Preserve cache exclusions for authenticated/private data, APIs, and mutations as appropriate to the actual worker strategy. Check installed-worker updates and fresh installations separately when changing lifecycle behavior. A manifest response alone does not prove installability or offline operation.
 

@@ -17,7 +17,7 @@ Read repository instructions, the installed Pair API classes, the owning endpoin
 
 ## Response and contract
 
-For Pair 4, prefer explicit response objects and intentional read models. Inspect [Pair 4 API contracts](references/contracts.md) when changing serialization, validation helpers, or auto-CRUD. Preserve older contracts for a focused legacy fix rather than silently migrating clients.
+For Pair 4 and Pair 5, use explicit response objects and intentional read models. Inspect [API contracts](references/contracts.md) when changing serialization, validation helpers, or auto-CRUD. Preserve older contracts for a focused legacy fix rather than silently migrating clients.
 
 Update the actual contract owner: a checked-in OpenAPI file, generator configuration, or another repository-defined source. If generated, update its source and regenerate through the project's workflow. Verify that status codes, error bodies, nullability, and exposed fields match runtime behavior.
 

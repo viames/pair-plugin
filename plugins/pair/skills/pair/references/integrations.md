@@ -16,7 +16,7 @@ Use for Pair service clients and delivery workflows. Locate the installed client
 | Supabase bridge | `Services/SupabaseClient.php` |
 | Messaging | `Services/TelegramBotClient.php`, `WhatsAppCloudClient.php`, `OneSignalNotification.php` |
 
-Paths are relative to `src/`. Check optional SDKs/extensions in the installed source and Composer metadata. A bundled client does not imply installed dependencies, credentials, enabled service, or a configured account. Retain Pair ORM/auth when using a bridge such as Supabase unless a broader migration was requested.
+Paths are relative to `src/`. In Pair 5 check [package edition and retired integrations](pair-5.md) before assuming a client is bundled. Check optional SDKs/extensions in the installed source and Composer metadata. A bundled client does not imply installed dependencies, credentials, enabled service, or a configured account. Retain Pair ORM/auth when using a bridge such as Supabase unless a broader migration was requested.
 
 Pair 4 anonymous, user-token and Realtime Supabase flows use `SUPABASE_ANON_KEY`. Keep the service-role key confined to server-side service-role operations.
 

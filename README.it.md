@@ -4,7 +4,7 @@
 
 **Sei skill per sviluppare e verificare applicazioni PHP con la versione di Pair effettivamente installata.**
 
-Autore **Viames Marino** · Licenza **MIT** · Versione **0.5.0**
+Autore **Viames Marino** · Licenza **MIT** · Versione **0.5.1**
 
 [Sito](https://viames.github.io/pair-plugin/) · [skills.sh](https://skills.sh/viames/pair-plugin/pair) · [Release](https://github.com/viames/pair-plugin/releases) · [English](README.md)
 
@@ -21,7 +21,7 @@ codex plugin marketplace add viames/pair-plugin
 codex plugin add pair@viames-pair
 ```
 
-Richiama `@Pair`. Per fissare la versione aggiungi `--ref v0.5.0` al primo comando. Se usi già `pair@local`, disabilita la vecchia copia dopo il passaggio.
+Richiama `@Pair`. Per fissare la versione aggiungi `--ref v0.5.1` al primo comando. Se usi già `pair@local`, disabilita la vecchia copia dopo il passaggio.
 
 ### Claude Code
 
@@ -86,7 +86,7 @@ Verifica con `opencode debug skill` o nel pannello delle skill degli [agenti Jet
 
 Usa `pair` per identificare la versione installata o scegliere una delle [sei skill](README.md#skills). Le cinque specialistiche coprono moduli, API, interfacce e moduli HTML, migrazioni e CRUD. Alcuni agenti aggiungono il prefisso `pair:`.
 
-Le guide fanno riferimento a [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4). Consulta la [guida a PairMotion](plugins/pair/skills/frontend-forms/references/pair-motion.md) e la [mappa delle funzionalità](plugins/pair/skills/pair/references/capabilities.md).
+La [guida alla preview di Pair 5](plugins/pair/skills/pair/references/pair-5.md) spiega come scegliere l’edizione e migrare da Pair 4 stabile. Consulta la [guida a PairMotion](plugins/pair/skills/frontend-forms/references/pair-motion.md) e la [mappa delle funzionalità](plugins/pair/skills/pair/references/capabilities.md).
 
 ## Aggiornamenti e verifiche
 

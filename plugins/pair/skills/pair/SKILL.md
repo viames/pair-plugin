@@ -1,15 +1,17 @@
 ---
 name: pair
-description: Identify the installed Pair PHP version, navigate the framework source, or choose a workflow for a Pair task that spans subsystems, involves runtime or integrations, or requires a framework upgrade. Use a specialist directly when the task clearly fits it.
+description: Identify the installed Pair PHP version and edition, including the Pair 5 preview, navigate the framework source, or choose a workflow for a Pair task that spans subsystems, involves runtime or integrations, or requires a framework upgrade. Use a specialist directly when the task clearly fits it.
 ---
 
 # Pair
 
 ## Establish the actual context
 
-Explicit user instructions take precedence over this skill's guidelines. Read applicable repository instructions. Distinguish an application using `viames/pair` from the framework package itself (`composer.json` name `viames/pair`, with `src/` and framework tests).
+Explicit user instructions take precedence over this skill's guidelines. Read applicable repository instructions. Distinguish an application using `viames/pair` or `viames/pair-api` from the framework package itself (`composer.json` name `viames/pair`, with `src/` and framework tests).
 
-For applications, compare the `viames/pair` version and source reference in `composer.lock` with the installed Composer metadata. Inspect the resolved package path, especially with a custom vendor directory or a path repository. If they disagree, describe the mismatch and use the source actually loaded by the relevant runtime. If dependencies are absent, use the locked release as the reference and record that runtime verification is pending. For framework work, use the checked-out code and its repository instructions.
+For applications, compare the Pair package name, version and source reference in `composer.lock` with the installed Composer metadata. Inspect the resolved package path, especially with a custom vendor directory or a path repository. If they disagree, describe the mismatch and use the source actually loaded by the relevant runtime. If dependencies are absent, use the locked release as the reference and record that runtime verification is pending. For framework work, use the checked-out code and its repository instructions.
+
+Pair 4 is the stable line. If you find `dev-v5`, a local 5.x artifact, or `viames/pair-api`, use the [Pair 5 preview reference](references/pair-5.md) to check the edition, removed APIs, Composer workflow and versioned docs. Resolve the actual installation before choosing a workflow.
 
 Pair 4 applications can contain legacy modules. Inspect the affected controller's base class and response flow, not just the package major. New Pair 4 work uses explicit response contracts; a local fix to a legacy module does not authorize a migration.
 
@@ -22,6 +24,7 @@ Use the skill names below as listed by your host. Some hosts prefix them with th
 | Application module feature, bug, or refactor | [`module-workflow`](../module-workflow/SKILL.md) |
 | Endpoint, authorization, validation, or API contract | [`api-safety`](../api-safety/SKILL.md) |
 | Layout, form, module JavaScript, progressive UI, or PairMotion | [`frontend-forms`](../frontend-forms/SKILL.md) |
+| Read-only Pair 5 MySQL index or workload inspection | [Data and runtime](references/runtime.md#pair-5-mysql-index-diagnostics) |
 | Database schema or data migration | [`migration-review`](../migration-review/SKILL.md) |
 | Generated CRUD completion or CRUD-specific review | [`crud-review`](../crud-review/SKILL.md) |
 | ORM, queries, cache, configuration, jobs, diagnostics, packages, or localization | [Data and runtime](references/runtime.md) |

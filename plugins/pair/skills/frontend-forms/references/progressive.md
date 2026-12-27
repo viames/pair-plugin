@@ -1,6 +1,6 @@
-# Pair 4 progressive regions
+# Progressive regions in Pair 4 and Pair 5
 
-Check these symbols in the installed `src/Web/Controller.php`, `src/Web/FragmentResponse.php`, and deployed `assets/PairUI.js` before adopting them. Pair 4 minor versions and copied application assets may differ.
+Check these symbols in the installed `src/Web/Controller.php`, `src/Web/FragmentResponse.php`, and deployed `assets/PairUI.js` before adopting them. Use the full Pair 5 edition for browser assets. Installed helpers and copied application assets can differ.
 
 ## Server contract
 

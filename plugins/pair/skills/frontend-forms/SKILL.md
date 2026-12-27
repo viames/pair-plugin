@@ -16,7 +16,7 @@ Read the affected controller/state or legacy view, layout, module JavaScript, an
 
 ## Progressive behavior
 
-For new Pair 4 partial-page interactions, use existing server-rendered regions where supported; read [progressive regions](references/progressive.md) for the PHP/JavaScript contract. Keep full-page navigation or form behavior available where the flow supports it. Do not introduce a global client router or a new frontend framework for a local change.
+For new partial-page interactions in Pair 4 or the full Pair 5 edition, use existing server-rendered regions where supported; read [progressive regions](references/progressive.md) for the PHP/JavaScript contract. Keep full-page navigation or form behavior available where the flow supports it. Do not introduce a global client router or a new frontend framework for a local change.
 
 Reuse application-specific enhancement layers already owning a screen instead of introducing a second PairUI binding alongside them. Check error and loading states, duplicate submissions, and handler lifecycle after content replacement.
 

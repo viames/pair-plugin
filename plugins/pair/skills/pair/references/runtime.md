@@ -20,6 +20,12 @@ Inspect `Cache/Cache.php` and the configured file/Redis store. Preserve prefixes
 
 For logging and observability, inspect `Core/Logger.php`, `Observability.php`, `LogEventSanitizer.php`, the selected service adapter, and related `Helpers/Log*` classes/assets. Keep production log visibility and redaction. Debug headers, SQL traces, and browser log bars must not expose credentials, personal data, or internal errors. Distinguish collection/export failure from application failure; do not enable a new exporter just to test formatting.
 
+## Pair 5 MySQL index diagnostics
+
+Both Pair 5 editions ship `vendor/bin/pair db:indexes`. Verify the installed flags with `--help`. Run from a disposable application copy or explicitly authorized diagnostic directory. The default mode reads MySQL 8+ metadata. `--json` includes plan and undo statements. `--sql` prints SQL for review. With `--check`, exit 2 means findings and exit 1 means an error.
+
+Use `--workload` for Performance Schema digests and `--snapshot`, `--since` and `--compare` for measured intervals. Check grants, coverage, representative traffic and write costs. `--explain` estimates plans with synthetic values. Treat snapshots and reports as operational data. Keep diagnosis separate from authorized schema changes and use [migration review](../../migration-review/SKILL.md) before any application. See the [versioned index guide](https://github.com/viames/pair/blob/v5/UPGRADE_V5.md#mysql-indexes).
+
 ## Extensions, packages, and helpers
 
 Pair runtime extensions register explicitly through `RuntimeExtensionInterface` and `Application::registerRuntimeExtension()`; adapters use `AdapterRegistry` / `Application::setAdapter()`. This is different from installable ZIP/manifest packages in `src/Packages/`. Preserve each mechanism's initialization, validation, and trust boundary instead of inventing auto-discovery or a new service container.

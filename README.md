@@ -4,9 +4,9 @@
 
 [Install](#install) · [Six skills](#skills) · [Updates](#updates) · [Italiano](README.it.md) · [Support](https://github.com/viames/pair-plugin/issues)
 
-**Build and review PHP applications against the Pair version you actually run.** The same six skills work across agents. They check the installed source, distinguish legacy modules from Pair 4 controllers and load the references needed for the task.
+**Build and review PHP applications against the Pair version you actually run.** The same six skills work across agents. They check the installed source, distinguish legacy modules from explicit Pair 4 and Pair 5 controllers and load the references needed for the task.
 
-By **Viames Marino** · **MIT** · **0.5.0**
+By **Viames Marino** · **MIT** · **0.5.1**
 
 [Website](https://viames.github.io/pair-plugin/) · [skills.sh](https://skills.sh/viames/pair-plugin/pair) · [Releases](https://github.com/viames/pair-plugin/releases) · [Pair framework](https://github.com/viames/pair)
 
@@ -23,7 +23,7 @@ codex plugin marketplace add viames/pair-plugin
 codex plugin add pair@viames-pair
 ```
 
-Invoke `@Pair`. To pin a version, append `--ref v0.5.0` to the first command. If you already use `pair@local`, disable that copy after switching.
+Invoke `@Pair`. To pin a version, append `--ref v0.5.1` to the first command. If you already use `pair@local`, disable that copy after switching.
 
 ### Claude Code
 
@@ -95,7 +95,7 @@ This writes project files in `.agents/skills/` using the [skills CLI](https://gi
 | [migration-review](plugins/pair/skills/migration-review/SKILL.md) | Plan schema changes, backfills and deployment order |
 | [crud-review](plugins/pair/skills/crud-review/SKILL.md) | Complete and verify generated CRUD operations |
 
-Some clients prefix skill names with `pair:`. The framework guidance was reviewed against [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4). See the [capability map](plugins/pair/skills/pair/references/capabilities.md) for authentication, mobile, ORM, services, PWA, push and upgrades, and [PairMotion](plugins/pair/skills/frontend-forms/references/pair-motion.md) for animation.
+Some clients prefix skill names with `pair:`. Use the [Pair 5 preview reference](plugins/pair/skills/pair/references/pair-5.md) for edition selection and upgrades from stable Pair 4. See the [capability map](plugins/pair/skills/pair/references/capabilities.md) for authentication, mobile, ORM, services, PWA, push and upgrades, and [PairMotion](plugins/pair/skills/frontend-forms/references/pair-motion.md) for animation.
 
 ## Updates
 
